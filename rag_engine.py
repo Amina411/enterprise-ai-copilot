@@ -2,6 +2,9 @@
 # Enterprise AI Copilot - RAG Engine
 # Step 1: Document Chunking
 
+from urllib import response
+
+
 def chunk_text(text, chunk_size=300, overlap=50):
     if chunk_size <= 0 or not 0 <= overlap < chunk_size:
         raise ValueError("Invalid chunk size or overlap")
@@ -21,3 +24,12 @@ def chunk_text(text, chunk_size=300, overlap=50):
         start = end - overlap
 
     return chunks
+
+def create_embeddings(chunks):
+    from openai import OpenAI    
+    client = OpenAI()
+    response = client.embeddings.create(
+    model="text-embedding-3-small",
+    input=chunks
+    )
+    return [item.embedding for item in response.data]
